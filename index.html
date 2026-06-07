@@ -7,16 +7,16 @@
 
   <style>
     :root {
-      --black: #0b0b0b;
-      --soft-black: #111111;
-      --deep-black: #050505;
-      --cream: #eee8dd;
-      --muted-cream: #c9c0b4;
-      --gold: #9d907e;
-      --line: rgba(238, 232, 221, 0.38);
+      --black: #111111;
       --white: #ffffff;
-      --gray: #8c8c8c;
-      --card: #151515;
+      --off-white: #f8f6f1;
+      --cream: #eee8dd;
+      --warm-cream: #f3f0ea;
+      --muted: #6e675f;
+      --gray: #817970;
+      --gold: #9d907e;
+      --line: rgba(17, 17, 17, 0.16);
+      --shadow: 0 24px 60px rgba(17, 17, 17, 0.1);
       --transition: 0.35s ease;
     }
 
@@ -32,8 +32,8 @@
 
     body {
       font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      background: var(--deep-black);
-      color: var(--cream);
+      background: var(--white);
+      color: var(--black);
       overflow-x: hidden;
     }
 
@@ -43,14 +43,15 @@
     }
 
     button,
-    input {
+    input,
+    select {
       font-family: inherit;
     }
 
     .page-frame {
       position: fixed;
       inset: 18px;
-      border: 1px solid rgba(238, 232, 221, 0.42);
+      border: 1px solid rgba(17, 17, 17, 0.25);
       pointer-events: none;
       z-index: 50;
     }
@@ -82,10 +83,10 @@
 
     .top-strip {
       width: 100%;
-      background: #000;
-      color: var(--cream);
+      background: var(--black);
+      color: var(--white);
       overflow: hidden;
-      border-bottom: 1px solid rgba(238, 232, 221, 0.15);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
       position: relative;
       z-index: 20;
     }
@@ -102,13 +103,14 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       white-space: nowrap;
-      color: var(--muted-cream);
+      color: var(--cream);
     }
 
     @keyframes marquee {
       from {
         transform: translateX(0);
       }
+
       to {
         transform: translateX(-50%);
       }
@@ -118,9 +120,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(5, 5, 5, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(238, 232, 221, 0.12);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.09);
     }
 
     .navbar {
@@ -144,12 +146,12 @@
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--muted-cream);
+      color: var(--muted);
       transition: var(--transition);
     }
 
     .nav-links a:hover {
-      color: var(--white);
+      color: var(--black);
     }
 
     .brand {
@@ -169,7 +171,8 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 26px;
       letter-spacing: -0.12em;
-      color: var(--cream);
+      color: var(--black);
+      background: var(--white);
       position: relative;
     }
 
@@ -214,9 +217,9 @@
     .search {
       width: min(270px, 100%);
       height: 42px;
-      border: 1px solid rgba(238, 232, 221, 0.24);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--cream);
+      border: 1px solid rgba(17, 17, 17, 0.18);
+      background: #f3f1ed;
+      color: var(--black);
       border-radius: 999px;
       padding: 0 16px;
       outline: none;
@@ -229,23 +232,23 @@
 
     .search:focus {
       border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--white);
     }
 
     .icon-btn {
       width: 42px;
       height: 42px;
       border-radius: 999px;
-      border: 1px solid rgba(238, 232, 221, 0.22);
-      background: transparent;
-      color: var(--cream);
+      border: 1px solid rgba(17, 17, 17, 0.18);
+      background: var(--white);
+      color: var(--black);
       cursor: pointer;
       transition: var(--transition);
     }
 
     .icon-btn:hover {
       border-color: var(--gold);
-      background: rgba(238, 232, 221, 0.08);
+      background: #f3f1ed;
     }
 
     .mobile-menu {
@@ -255,8 +258,8 @@
     .hero {
       min-height: calc(100vh - 126px);
       background:
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.08), transparent 32%),
-        linear-gradient(120deg, rgba(0, 0, 0, 0.94), rgba(14, 14, 14, 0.88)),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.86)),
+        linear-gradient(to right, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.92)),
         url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=80");
       background-size: cover;
       background-position: center;
@@ -272,8 +275,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to bottom, rgba(5, 5, 5, 0.38), rgba(5, 5, 5, 0.88)),
-        linear-gradient(to right, rgba(5, 5, 5, 0.74), transparent, rgba(5, 5, 5, 0.72));
+        radial-gradient(circle at 50% 38%, rgba(157, 144, 126, 0.18), transparent 34%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.92));
     }
 
     .hero-content {
@@ -284,26 +287,6 @@
       z-index: 2;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 34px;
-      color: var(--muted-cream);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.44em;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-      content: "";
-      width: 48px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.7;
-    }
-
     .hero h1 {
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(46px, 9vw, 142px);
@@ -311,14 +294,14 @@
       letter-spacing: 0.24em;
       line-height: 0.95;
       text-transform: uppercase;
-      color: var(--cream);
-      text-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      color: var(--black);
+      text-shadow: 0 10px 28px rgba(255, 255, 255, 0.75);
     }
 
     .hero-subtitle {
       max-width: 670px;
       margin: 36px auto 0;
-      color: var(--muted-cream);
+      color: #514b44;
       font-size: 14px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -343,7 +326,7 @@
       border-right: 1px solid var(--gold);
       border-bottom: 1px solid var(--gold);
       transform: translateX(-50%) rotate(45deg);
-      background: var(--deep-black);
+      background: var(--white);
     }
 
     .hero-cta {
@@ -358,35 +341,39 @@
       min-width: 170px;
       height: 48px;
       padding: 0 28px;
-      border: 1px solid var(--gold);
+      border: 1px solid var(--black);
       background: transparent;
-      color: var(--cream);
+      color: var(--black);
       text-transform: uppercase;
       letter-spacing: 0.22em;
       font-size: 11px;
       cursor: pointer;
       transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn.primary {
-      background: var(--cream);
-      color: #080808;
-      border-color: var(--cream);
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
     }
 
     .btn:hover {
       background: var(--gold);
-      color: #080808;
+      color: var(--white);
+      border-color: var(--gold);
       transform: translateY(-2px);
     }
 
     .application {
       display: grid;
       grid-template-columns: 70px repeat(4, 1fr);
-      background: var(--cream);
+      background: var(--white);
       color: var(--black);
-      border-top: 1px solid rgba(238, 232, 221, 0.22);
-      border-bottom: 1px solid rgba(238, 232, 221, 0.22);
+      border-top: 1px solid rgba(17, 17, 17, 0.12);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
     }
 
     .application-label {
@@ -398,16 +385,16 @@
       letter-spacing: 0.48em;
       text-transform: uppercase;
       font-size: 12px;
-      color: #514b43;
-      border-right: 1px solid rgba(0, 0, 0, 0.22);
+      color: var(--muted);
+      border-right: 1px solid rgba(17, 17, 17, 0.16);
     }
 
     .app-card {
       min-height: 330px;
       position: relative;
       overflow: hidden;
-      border-right: 1px solid rgba(238, 232, 221, 0.8);
-      background: #090909;
+      border-right: 1px solid rgba(17, 17, 17, 0.12);
+      background: #f4f1ec;
     }
 
     .app-card img {
@@ -415,20 +402,22 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: grayscale(10%) contrast(1.05) brightness(0.72);
+      filter: grayscale(8%) contrast(1.02) brightness(0.96);
       transition: transform 0.6s ease, filter 0.6s ease;
     }
 
     .app-card:hover img {
       transform: scale(1.06);
-      filter: grayscale(0%) contrast(1.12) brightness(0.88);
+      filter: grayscale(0%) contrast(1.05) brightness(1);
     }
 
     .app-card span {
       position: absolute;
       left: 22px;
       bottom: 20px;
-      color: var(--cream);
+      color: var(--white);
+      background: rgba(17, 17, 17, 0.72);
+      padding: 8px 10px;
       text-transform: uppercase;
       letter-spacing: 0.24em;
       font-size: 11px;
@@ -445,8 +434,8 @@
     .section {
       padding: 110px 56px;
       background:
-        radial-gradient(circle at top right, rgba(157, 144, 126, 0.12), transparent 34%),
-        var(--deep-black);
+        radial-gradient(circle at top right, rgba(157, 144, 126, 0.16), transparent 34%),
+        var(--white);
     }
 
     .section-inner {
@@ -480,6 +469,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       text-align: center;
+      color: var(--black);
     }
 
     .catalog-toolbar {
@@ -489,8 +479,8 @@
       gap: 22px;
       margin-bottom: 34px;
       padding: 18px;
-      border: 1px solid rgba(238, 232, 221, 0.16);
-      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      background: var(--off-white);
     }
 
     .catalog-tabs {
@@ -500,9 +490,9 @@
     }
 
     .tab {
-      border: 1px solid rgba(238, 232, 221, 0.18);
-      background: transparent;
-      color: var(--muted-cream);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      background: var(--white);
+      color: var(--muted);
       padding: 12px 16px;
       text-transform: uppercase;
       letter-spacing: 0.16em;
@@ -513,17 +503,17 @@
 
     .tab.active,
     .tab:hover {
-      background: var(--cream);
-      color: var(--black);
-      border-color: var(--cream);
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
     }
 
     .sort-select {
       height: 42px;
       min-width: 170px;
-      border: 1px solid rgba(238, 232, 221, 0.18);
-      background: #090909;
-      color: var(--cream);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      background: var(--white);
+      color: var(--black);
       padding: 0 12px;
       outline: none;
       text-transform: uppercase;
@@ -538,22 +528,23 @@
     }
 
     .product-card {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(238, 232, 221, 0.13);
+      background: var(--white);
+      border: 1px solid rgba(17, 17, 17, 0.11);
       overflow: hidden;
       transition: var(--transition);
       position: relative;
+      box-shadow: 0 18px 42px rgba(17, 17, 17, 0.055);
     }
 
     .product-card:hover {
-      border-color: rgba(157, 144, 126, 0.78);
+      border-color: rgba(157, 144, 126, 0.82);
       transform: translateY(-6px);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow);
     }
 
     .product-image {
       height: 360px;
-      background: #111;
+      background: #f4f1ec;
       position: relative;
       overflow: hidden;
     }
@@ -563,13 +554,13 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: grayscale(12%) brightness(0.86);
+      filter: grayscale(8%) brightness(0.98);
       transition: transform 0.55s ease, filter 0.55s ease;
     }
 
     .product-card:hover .product-image img {
       transform: scale(1.055);
-      filter: grayscale(0%) brightness(1);
+      filter: grayscale(0%) brightness(1.03);
     }
 
     .product-badge {
@@ -577,9 +568,9 @@
       top: 16px;
       left: 16px;
       padding: 8px 10px;
-      border: 1px solid rgba(238, 232, 221, 0.28);
-      background: rgba(0, 0, 0, 0.55);
-      color: var(--cream);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--black);
       text-transform: uppercase;
       letter-spacing: 0.18em;
       font-size: 9px;
@@ -604,14 +595,14 @@
       font-size: 22px;
       letter-spacing: 0.08em;
       margin-bottom: 12px;
-      color: var(--cream);
+      color: var(--black);
     }
 
     .product-meta {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      color: var(--muted-cream);
+      color: var(--muted);
       font-size: 13px;
       margin-bottom: 20px;
     }
@@ -619,9 +610,9 @@
     .product-btn {
       width: 100%;
       height: 44px;
-      border: 1px solid var(--gold);
-      background: transparent;
-      color: var(--cream);
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: var(--white);
       text-transform: uppercase;
       letter-spacing: 0.18em;
       font-size: 10px;
@@ -630,13 +621,13 @@
     }
 
     .product-btn:hover {
-      background: var(--cream);
-      color: var(--black);
-      border-color: var(--cream);
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
     }
 
     .brand-story {
-      background: var(--cream);
+      background: var(--warm-cream);
       color: var(--black);
       padding: 90px 56px;
     }
@@ -653,11 +644,11 @@
     .story-image {
       min-height: 560px;
       background:
-        linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)),
+        linear-gradient(rgba(255, 255, 255, 0.05), rgba(17, 17, 17, 0.18)),
         url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80");
       background-size: cover;
       background-position: center;
-      border: 1px solid rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(17, 17, 17, 0.16);
     }
 
     .story-content .mini-title {
@@ -676,6 +667,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 26px;
+      color: var(--black);
     }
 
     .story-content p {
@@ -693,7 +685,8 @@
     }
 
     .stat {
-      border: 1px solid rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(17, 17, 17, 0.16);
+      background: var(--white);
       padding: 20px;
       text-align: center;
     }
@@ -716,11 +709,12 @@
     .newsletter {
       padding: 110px 24px;
       background:
-        linear-gradient(rgba(5, 5, 5, 0.76), rgba(5, 5, 5, 0.88)),
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.88)),
         url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80");
       background-size: cover;
       background-position: center;
       text-align: center;
+      color: var(--black);
     }
 
     .newsletter h2 {
@@ -735,7 +729,7 @@
     .newsletter p {
       max-width: 620px;
       margin: 0 auto 34px;
-      color: var(--muted-cream);
+      color: #514b44;
       line-height: 1.8;
       letter-spacing: 0.06em;
     }
@@ -744,8 +738,8 @@
       max-width: 560px;
       margin: 0 auto;
       display: flex;
-      border: 1px solid rgba(238, 232, 221, 0.35);
-      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(17, 17, 17, 0.2);
+      background: rgba(255, 255, 255, 0.72);
     }
 
     .newsletter-form input {
@@ -754,7 +748,7 @@
       height: 54px;
       border: 0;
       background: transparent;
-      color: var(--cream);
+      color: var(--black);
       outline: none;
       padding: 0 18px;
     }
@@ -766,9 +760,9 @@
     .newsletter-form button {
       width: 160px;
       border: 0;
-      border-left: 1px solid rgba(238, 232, 221, 0.22);
-      background: var(--cream);
-      color: var(--black);
+      border-left: 1px solid rgba(17, 17, 17, 0.12);
+      background: var(--black);
+      color: var(--white);
       text-transform: uppercase;
       letter-spacing: 0.18em;
       font-size: 10px;
@@ -782,8 +776,8 @@
 
     footer {
       padding: 56px;
-      background: #000;
-      border-top: 1px solid rgba(238, 232, 221, 0.14);
+      background: var(--white);
+      border-top: 1px solid rgba(17, 17, 17, 0.12);
     }
 
     .footer-inner {
@@ -800,10 +794,11 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       margin-bottom: 16px;
+      color: var(--black);
     }
 
     .footer-brand p {
-      color: var(--gray);
+      color: var(--muted);
       line-height: 1.8;
       max-width: 360px;
     }
@@ -813,19 +808,19 @@
       letter-spacing: 0.24em;
       text-transform: uppercase;
       margin-bottom: 18px;
-      color: var(--muted-cream);
+      color: var(--black);
     }
 
     .footer-col a {
       display: block;
-      color: var(--gray);
+      color: var(--muted);
       margin-bottom: 12px;
       font-size: 14px;
       transition: var(--transition);
     }
 
     .footer-col a:hover {
-      color: var(--cream);
+      color: var(--black);
     }
 
     .cart-drawer {
@@ -834,11 +829,12 @@
       right: 0;
       width: min(430px, 100%);
       height: 100vh;
-      background: #090909;
+      background: var(--white);
+      color: var(--black);
       z-index: 100;
       transform: translateX(100%);
       transition: var(--transition);
-      border-left: 1px solid rgba(238, 232, 221, 0.18);
+      border-left: 1px solid rgba(17, 17, 17, 0.12);
       display: flex;
       flex-direction: column;
     }
@@ -850,7 +846,7 @@
     .cart-header {
       height: 82px;
       padding: 0 24px;
-      border-bottom: 1px solid rgba(238, 232, 221, 0.12);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -865,9 +861,9 @@
     }
 
     .close-cart {
-      background: transparent;
-      color: var(--cream);
-      border: 1px solid rgba(238, 232, 221, 0.22);
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid rgba(17, 17, 17, 0.18);
       width: 38px;
       height: 38px;
       cursor: pointer;
@@ -880,7 +876,7 @@
     }
 
     .cart-empty {
-      color: var(--gray);
+      color: var(--muted);
       line-height: 1.7;
       margin-top: 18px;
     }
@@ -890,7 +886,7 @@
       grid-template-columns: 70px 1fr auto;
       gap: 14px;
       padding: 14px 0;
-      border-bottom: 1px solid rgba(238, 232, 221, 0.1);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.1);
       align-items: center;
     }
 
@@ -898,38 +894,38 @@
       width: 70px;
       height: 82px;
       object-fit: cover;
-      background: #161616;
+      background: #f4f1ec;
     }
 
     .cart-item h4 {
       font-size: 14px;
       margin-bottom: 6px;
-      color: var(--cream);
+      color: var(--black);
     }
 
     .cart-item p {
       font-size: 13px;
-      color: var(--gray);
+      color: var(--muted);
     }
 
     .remove-item {
       border: 0;
       background: transparent;
-      color: var(--muted-cream);
+      color: var(--black);
       cursor: pointer;
       font-size: 18px;
     }
 
     .cart-footer {
       padding: 22px;
-      border-top: 1px solid rgba(238, 232, 221, 0.12);
+      border-top: 1px solid rgba(17, 17, 17, 0.12);
     }
 
     .cart-total {
       display: flex;
       justify-content: space-between;
       margin-bottom: 18px;
-      color: var(--cream);
+      color: var(--black);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-size: 13px;
@@ -939,8 +935,8 @@
       width: 100%;
       height: 50px;
       border: 0;
-      background: var(--cream);
-      color: var(--black);
+      background: var(--black);
+      color: var(--white);
       text-transform: uppercase;
       letter-spacing: 0.18em;
       cursor: pointer;
@@ -949,7 +945,7 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(17, 17, 17, 0.32);
       z-index: 90;
       opacity: 0;
       pointer-events: none;
@@ -1043,16 +1039,6 @@
         letter-spacing: 0.12em;
       }
 
-      .eyebrow {
-        letter-spacing: 0.24em;
-        font-size: 10px;
-      }
-
-      .eyebrow::before,
-      .eyebrow::after {
-        width: 26px;
-      }
-
       .application {
         grid-template-columns: 1fr;
       }
@@ -1062,7 +1048,7 @@
         transform: none;
         height: 52px;
         border-right: 0;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+        border-bottom: 1px solid rgba(17, 17, 17, 0.16);
       }
 
       .section,
@@ -1128,7 +1114,7 @@
         width: 100%;
         height: 52px;
         border-left: 0;
-        border-top: 1px solid rgba(238, 232, 221, 0.22);
+        border-top: 1px solid rgba(17, 17, 17, 0.12);
       }
 
       .footer-inner {
@@ -1178,10 +1164,10 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        <div class="eyebrow">EST.  2026</div>
         <h1>Noir Avenue</h1>
+
         <p class="hero-subtitle">
-          A refined streetwear house built around black essentials, quiet confidence,
+          A refined streetwear house built around clean essentials, quiet confidence,
           premium comfort, and culture-first simplicity.
         </p>
 
@@ -1198,22 +1184,22 @@
       <div class="application-label">Application</div>
 
       <article class="app-card">
-        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80" alt="Black sweatshirt label application" />
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80" alt="Sweatshirt label application" />
         <span>Hang Tag</span>
       </article>
 
       <article class="app-card">
-        <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=80" alt="Minimal black cotton apparel detail" />
+        <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=80" alt="Minimal cotton apparel detail" />
         <span>Neck Label</span>
       </article>
 
       <article class="app-card">
-        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80" alt="Black cap with minimal streetwear style" />
+        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80" alt="Cap with minimal streetwear style" />
         <span>Cap Mark</span>
       </article>
 
       <article class="app-card">
-        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80" alt="Black hoodie product application" />
+        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80" alt="Hoodie product application" />
         <span>Hoodie Print</span>
       </article>
     </section>
@@ -1409,7 +1395,7 @@
       },
       {
         id: 8,
-        name: "Relaxed Black Trousers",
+        name: "Relaxed Cream Trousers",
         category: "trousers",
         price: 28000,
         badge: "Clean",
@@ -1445,7 +1431,7 @@
         category: "joggers",
         price: 25000,
         badge: "Comfort",
-        image: "https://images.unsplash.com/photo-1506629905607-d9e297d1673b?auto=format&fit=crop&w=900&q=80"
+        image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=80"
       },
       {
         id: 13,
@@ -1507,6 +1493,7 @@
 
       if (currentSearch.trim()) {
         const searchTerm = currentSearch.toLowerCase().trim();
+
         filteredProducts = filteredProducts.filter(product => {
           return product.name.toLowerCase().includes(searchTerm) ||
             product.category.toLowerCase().includes(searchTerm);
@@ -1529,9 +1516,9 @@
 
       if (!filteredProducts.length) {
         catalogGrid.innerHTML = `
-          <div style="grid-column: 1 / -1; padding: 60px 20px; text-align: center; border: 1px solid rgba(238, 232, 221, 0.15);">
+          <div style="grid-column: 1 / -1; padding: 60px 20px; text-align: center; border: 1px solid rgba(17, 17, 17, 0.12); background: #fff;">
             <h3 style="font-family: Georgia, serif; font-size: 32px; font-weight: 400; letter-spacing: 0.12em; margin-bottom: 14px;">No Pieces Found</h3>
-            <p style="color: #8c8c8c;">Try another category or search term.</p>
+            <p style="color: #6e675f;">Try another category or search term.</p>
           </div>
         `;
         return;
@@ -1610,6 +1597,7 @@
             Your cart is currently empty. Add a Noir Avenue piece from the catalog.
           </p>
         `;
+
         cartTotal.textContent = formatPrice(0);
         return;
       }
